@@ -14,12 +14,12 @@ from io import BytesIO
 import base64
 import re
 from datetime import datetime
-from dotenv import load_dotenv
+
 from google.cloud import storage
 import json
 
 
-load_dotenv('.env.template')
+
 # ---------- tiny helper (fixes NameError) ----------
 def _safe_has_cols(frame: pd.DataFrame, cols) -> bool:
     """Return True if all required columns exist in the DataFrame."""
@@ -59,7 +59,7 @@ def clear_input():
 # -----------------------------
 # Data loaders (P&L preserved) + OPTIONAL UT loader
 # -----------------------------
-load_dotenv('.env.template')
+
 @st.cache_data
 
 def load_pnl():
@@ -88,8 +88,8 @@ def load_ut_optional():
     try:
         # 2. Initialize GCS client (using same .env.template as load_pnl())
         client = storage.Client.from_service_account_info(
-            json.loads(os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")))
-        bucket = client.bucket(os.getenv("GCS_BUCKET_NAME"))
+            json.loads(st.secrets["GOOGLE_APPLICATION_CREDENTIALS_JSON"]))
+        bucket = client.bucket(st.secrets["GCS_BUCKET_NAME"])
         blob = bucket.blob(ut_path)
         
         # 3. Same "return None if not found" behavior
@@ -135,8 +135,8 @@ df_ut = load_ut_optional()  # may be None (non-breaking)
 # -----------------------------
 def display_header():
     client = storage.Client.from_service_account_info(
-    json.loads(os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")))
-    bucket = client.bucket(os.getenv("GCS_BUCKET_NAME"))
+    json.loads(st.secrets["GOOGLE_APPLICATION_CREDENTIALS_JSON"]))
+    bucket = client.bucket(st.secrets["GCS_BUCKET_NAME"])
     logo_path = "Logo.png"  # Same path structure
     
     # Check if logo exists in GCS

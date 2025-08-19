@@ -6,16 +6,16 @@ import json
 import os
 from io import BytesIO
 from dotenv import load_dotenv
+import streamlit as st
 
-load_dotenv('.env.template')
 
 def load_data(pnl_path: str, ut_path: str, pnl_sheet: str = "LnTPnL", ut_sheet: str = "LNTData") -> tuple:
     """Load data from Excel files."""
     try:
         # Initialize GCS client
         client = storage.Client.from_service_account_info(
-            json.loads(os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")))
-        bucket = client.bucket(os.getenv("GCS_BUCKET_NAME"))
+            json.loads(st.secrets["GOOGLE_APPLICATION_CREDENTIALS_JSON"]))
+        bucket = client.bucket(st.secrets["GCS_BUCKET_NAME"])
 
         # Load P&L data
         with BytesIO() as pnl_buffer:

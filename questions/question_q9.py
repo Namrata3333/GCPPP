@@ -4,14 +4,12 @@ from google.cloud import storage
 import os
 import json
 from io import BytesIO
-from dotenv import load_dotenv
 
-load_dotenv('.env.template')
 
 @st.cache_data
 def load_data():
-    service_account_json = os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")
-    bucket_name = os.getenv("GCS_BUCKET_NAME")
+    service_account_json = st.secrets["GOOGLE_APPLICATION_CREDENTIALS_JSON"]
+    bucket_name = st.secrets["GCS_BUCKET_NAME"]
     if not service_account_json or not bucket_name:
             raise ValueError("Missing GOOGLE_APPLICATION_CREDENTIALS_JSON or GCS_BUCKET_NAME in environment.")
     client = storage.Client.from_service_account_info(json.loads(service_account_json))

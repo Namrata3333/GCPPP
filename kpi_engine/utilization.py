@@ -7,16 +7,15 @@ from google.cloud import storage
 from io import BytesIO
 import json
 from google.cloud import storage
-from dotenv import load_dotenv
+import streamlit as st
 
-load_dotenv('.env.template')
 @st.cache_data
 def load_ut_data():
     try:
-        # Initialize GCS client using credentials from environment variables
+        # Initialize GCS client
         client = storage.Client.from_service_account_info(
-            json.loads(os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")))
-        bucket = client.bucket(os.getenv("GCS_BUCKET_NAME"))
+            json.loads(st.secrets["GOOGLE_APPLICATION_CREDENTIALS_JSON"]))
+        bucket = client.bucket(st.secrets["GCS_BUCKET_NAME"])
 
         # Define the file path within the GCS bucket
         filepath = "LNTData.xlsx"

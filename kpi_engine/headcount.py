@@ -6,16 +6,16 @@ from io import BytesIO
 import json
 import os
 from dotenv import load_dotenv
+import streamlit as st
 
 
-load_dotenv('.env.template')
 
 def load_resource_data(filepath, sheet_name="ResourceMaster"):
     try:
         # Initialize GCS client
         client = storage.Client.from_service_account_info(
-            json.loads(os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")))
-        bucket = client.bucket(os.getenv("GCS_BUCKET_NAME"))
+            json.loads(st.secrets["GOOGLE_APPLICATION_CREDENTIALS_JSON"]))
+        bucket = client.bucket(st.secrets["GCS_BUCKET_NAME"])
         
         # Treat filepath as GCS path (same format as local)
         blob = bucket.blob(filepath)

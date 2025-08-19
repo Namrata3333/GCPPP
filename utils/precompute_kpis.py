@@ -4,13 +4,13 @@ import pandas as pd
 from google.cloud import storage
 import json
 from io import BytesIO
-from dotenv import load_dotenv
+import streamlit as st
 
 # Ensure repo root is on sys.path for imports from kpi_engine
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 # Load environment variables (assumes .env or .env.template exists)
-load_dotenv('.env.template')
+
 
 # Import functions that now expect a DataFrame directly
 from kpi_engine.revenue_aggregated import get_revenue_aggregated
@@ -30,8 +30,8 @@ os.makedirs(precomputed_dir, exist_ok=True)
 def load_excel_from_gcs(file_path):
     """Downloads an Excel file from GCS into a DataFrame."""
     try:
-        service_account_json = os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")
-        bucket_name = os.getenv("GCS_BUCKET_NAME")
+        service_account_json = st.secrets["GOOGLE_APPLICATION_CREDENTIALS_JSON"]
+        bucket_name = st.secrets["GCS_BUCKET_NAME"]
 
         if not service_account_json or not bucket_name:
             raise ValueError("Missing GOOGLE_APPLICATION_CREDENTIALS_JSON or GCS_BUCKET_NAME.")

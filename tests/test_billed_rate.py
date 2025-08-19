@@ -7,7 +7,7 @@ from google.cloud import storage
 from io import BytesIO
 import json
 import os
-from dotenv import load_dotenv
+
 
 class TestBilledRate(unittest.TestCase):
 

@@ -4,9 +4,9 @@ from google.cloud import storage
 import os
 from io import BytesIO
 from dotenv import load_dotenv
+import streamlit as st
 
 
-load_dotenv('.env.template')
 
 # Define default cost categories
 ONSITE_COST_GROUPS = ["COST - ONSITE"]
@@ -20,8 +20,8 @@ def load_pnl_data(filepath: str, sheet_name: str = "LnTPnL") -> pd.DataFrame:
     try:
         # Initialize GCS client
         client = storage.Client.from_service_account_info(
-            json.loads(os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")))
-        bucket = client.bucket(os.getenv("GCS_BUCKET_NAME"))
+            json.loads(st.secrets["GOOGLE_APPLICATION_CREDENTIALS_JSON"]))
+        bucket = client.bucket(st.secrets["GCS_BUCKET_NAME"])
         
         # Download from GCS
         with BytesIO() as buffer:

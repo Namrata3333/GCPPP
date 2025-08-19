@@ -4,16 +4,16 @@ from google.cloud import storage
 import os
 import json
 from io import BytesIO
-from dotenv import load_dotenv
+import streamlit as st
 
 
-load_dotenv('.env.template')
+
 @st.cache_data
 def load_data():
     try:
         # Initialize GCS client
-        service_account_json = os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")
-        bucket_name = os.getenv("GCS_BUCKET_NAME")
+        service_account_json = st.secrets["GOOGLE_APPLICATION_CREDENTIALS_JSON"]
+        bucket_name = st.secrets["GCS_BUCKET_NAME"]
 
         if not service_account_json or not bucket_name:
             raise ValueError("Missing GOOGLE_APPLICATION_CREDENTIALS_JSON or GCS_BUCKET_NAME in environment.")
